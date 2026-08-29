@@ -1,19 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Application</title>
 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #222;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .back {
+            background: #aaa;
+            margin-top: 8px;
+        }
+
+        .step {
+            text-align: center;
+            color: #777;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <form action="html practice.html">
-        <label for="email">email</label><br>
-        <input type="text" id="email" name="email"><br>
-        <label for="password">password</label><br>
-        <input type="text" id="password" name="password"><br>
-        <br>
-        <button>SUBMIT</button>
+<div class="box">
+
+    <h1>Application</h1>
+
+    <div class="step" id="stepText">Step 1 of 3</div>
+
+    <!-- IMPORTANT:
+         Replace YOUR-FORMSPREE-ENDPOINT with the endpoint
+         you copied from your Formspree Integration page.
+    -->
+
+    <form
+        action="https://formspree.io/f/xyeyzdne"
+        method="POST"
+    >
+
+        <!-- PAGE 1 -->
+        <div id="page1" class="page active">
+
+            <h2>Your Information</h2>
+
+            <label>First Name</label>
+            <input
+                type="text"
+                name="first_name"
+                placeholder="First name"
+                required
+            >
+
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+            >
+
+            <button type="button" onclick="nextPage(2)">
+                Next
+            </button>
+
+        </div>
+
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="page">
+
+            <h2>Date of Birth</h2>
+
+            <label>Date of Birth</label>
+            <input
+                type="date"
+                name="date_of_birth"
+                required
+            >
+
+            <button type="button" onclick="nextPage(3)">
+                Next
+            </button>
+
+            <button
+                type="button"
+                class="back"
+                onclick="previousPage(1)"
+            >
+                Back
+            </button>
+
+        </div>
+
+
+        <!-- PAGE 3 -->
+        <div id="page3" class="page">
+
+            <h2>Last Name</h2>
+
+            <label>Last Name</label>
+            <input
+                type="text"
+                name="last_name"
+                placeholder="Last name"
+                required
+            >
+
+            <button type="submit">
+                Finish Application
+            </button>
+
+            <button
+                type="button"
+                class="back"
+                onclick="previousPage(2)"
+            >
+                Back
+            </button>
+
+        </div>
+
+        <!-- This controls the email subject you receive -->
+        <input
+            type="hidden"
+            name="subject"
+            value="New application from {{ first_name }}"
+        >
 
     </form>
-    
+
+</div>
+
+
+<script>
+
+function nextPage(number) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    document.getElementById("stepText").textContent =
+        "Step " + number + " of 3";
+}
+
+
+function previousPage(number) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    document.getElementById("stepText").textContent =
+        "Step " + number + " of 3";
+}
+
+</script>
+
 </body>
 </html>
